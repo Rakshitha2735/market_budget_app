@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Syne:wght@700;800&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+.dashboard-root {
+  min-height: 100vh; background: #080b12;
+  display: flex; font-family: 'DM Sans', sans-serif; color: #fff;
+}
+
+.sidebar {
+  width: 240px;
+  background: rgba(255,255,255,0.03);
+  border-right: 1px solid rgba(255,255,255,0.07);
+  display: flex; flex-direction: column;
+  padding: 24px 16px; flex-shrink: 0;
+}
+.sidebar-brand {
+  display: flex; align-items: center; gap: 10px;
+  padding: 4px 12px 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.06); margin-bottom: 16px;
+}
+.brand-icon-sm { width: 32px; height: 32px; }
+.sidebar-brand span { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 800; color: #fff; }
+
+.sidebar-nav { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: 8px; cursor: pointer;
+  font-size: 14px; color: rgba(255,255,255,0.45); transition: all 0.2s;
+}
+.nav-item:hover { background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.8); }
+.nav-item.active { background: rgba(0,212,170,0.1); color: #00d4aa; }
+.nav-icon { font-size: 16px; }
+
+.sidebar-user {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px; border-top: 1px solid rgba(255,255,255,0.06); margin-top: 16px;
+}
+.user-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: linear-gradient(135deg, #7c3aed, #00d4aa);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700; color: #fff; flex-shrink: 0;
+}
+.user-info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.user-name { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.85); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.user-role { font-size: 11px; color: rgba(255,255,255,0.35); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.logout-btn {
+  background: none; border: none; cursor: pointer;
+  color: rgba(255,255,255,0.3); padding: 4px; border-radius: 6px;
+  transition: color 0.2s, background 0.2s; display: flex; align-items: center;
+}
+.logout-btn:hover { color: #ef4444; background: rgba(239,68,68,0.1); }
+
+.dashboard-main { flex: 1; padding: 32px; overflow-y: auto; }
+
+.dashboard-header {
+  display: flex; justify-content: space-between;
+  align-items: flex-start; margin-bottom: 32px;
+}
+.dashboard-header h1 { font-family: 'Syne', sans-serif; font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+.dashboard-header p { color: rgba(255,255,255,0.45); font-size: 14px; }
+
+.btn-primary {
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #00d4aa, #00b8d9);
+  border: none; border-radius: 8px; color: #080b12;
+  font-size: 13px; font-weight: 600; font-family: 'DM Sans', sans-serif;
+  cursor: pointer; transition: opacity 0.2s;
+}
+.btn-primary:hover { opacity: 0.85; }
+
+.metrics-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 16px; margin-bottom: 24px;
+}
+.metric-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 14px; padding: 20px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.metric-label { font-size: 12px; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.5px; }
+.metric-value { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 700; color: #fff; }
+.metric-change { font-size: 13px; font-weight: 500; }
+.metric-change.up { color: #00d4aa; }
+.metric-change.down { color: #ef4444; }
+
+.dashboard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 16px; padding: 24px;
+}
+.card h2 { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+.card-subtitle { font-size: 13px; color: rgba(255,255,255,0.35); margin-bottom: 20px; }
+
+.allocation-bar-track {
+  display: flex; height: 8px; border-radius: 4px;
+  overflow: hidden; gap: 2px; margin-bottom: 20px;
+}
+.channels-list { display: flex; flex-direction: column; gap: 12px; }
+.channel-row { display: flex; align-items: center; gap: 10px; }
+.channel-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.channel-name { flex: 1; font-size: 13px; color: rgba(255,255,255,0.7); }
+.channel-budget { font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.85); min-width: 50px; text-align: right; }
+.channel-bar-wrap { width: 80px; height: 4px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden; }
+.channel-bar { height: 100%; border-radius: 2px; }
+.channel-roi { font-size: 12px; font-weight: 600; min-width: 44px; text-align: right; }
+
+.ai-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 10px;
+  background: rgba(124,58,237,0.15);
+  border: 1px solid rgba(124,58,237,0.3);
+  border-radius: 20px; font-size: 11px; font-weight: 600;
+  color: #a78bfa; margin-bottom: 12px; letter-spacing: 0.5px;
+}
+.insights-list { display: flex; flex-direction: column; gap: 12px; margin: 16px 0 20px; }
+.insight-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 12px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 10px;
+}
+.insight-icon { font-size: 18px; flex-shrink: 0; }
+.insight-item p { font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.5; flex: 1; }
+.insight-tag {
+  font-size: 10px; font-weight: 600; padding: 3px 8px;
+  border-radius: 20px; background: rgba(0,212,170,0.1);
+  color: #00d4aa; border: 1px solid rgba(0,212,170,0.2);
+  white-space: nowrap; align-self: flex-start;
+}
+.btn-outline {
+  width: 100%; padding: 10px; background: transparent;
+  border: 1px solid rgba(255,255,255,0.12); border-radius: 8px;
+  color: rgba(255,255,255,0.6); font-size: 13px; font-weight: 500;
+  font-family: 'DM Sans', sans-serif; cursor: pointer; transition: all 0.2s;
+}
+.btn-outline:hover { border-color: rgba(0,212,170,0.4); color: #00d4aa; }
